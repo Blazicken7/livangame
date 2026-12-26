@@ -6,16 +6,9 @@ class StartScene extends Phaser.Scene {
   preload() {
     this.load.image('startBackground', 'https://raw.githubusercontent.com/BahaaMurad/livangame/main/images/startBackground.jpg');
     this.load.image('instructionsImage', 'https://raw.githubusercontent.com/BahaaMurad/livangame/main/images/instructions-new.jpg'); // Load the instructions image
-    this.load.audio('backgroundMusic', 'https://raw.githubusercontent.com/BahaaMurad/music/main/background-music.mp3');
   }
 
   create(data) {
-    if (!this.sys.game.backgroundMusic) {
-      this.sys.game.backgroundMusic = this.sound.add('backgroundMusic', { loop: true });
-    }
-
-    this.backgroundMusic = this.sys.game.backgroundMusic;
-
     this.add.image(240, 400, 'startBackground').setScale(0.5);
 
     const startButton = this.add.text(240, 350, 'Начать игру', {
@@ -40,7 +33,6 @@ class StartScene extends Phaser.Scene {
 
       try {
         const playerData = await window.getOrCreatePlayer(playerName, playerPhone);
-        this.backgroundMusic.play();
         this.scene.start('GameScene', { playerData });
       } catch (error) {
         console.error('Error starting game:', error);
